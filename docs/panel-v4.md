@@ -1,4 +1,4 @@
-# Writing a native Rust panel with API 4
+# Writing a Rust panel with API 4
 
 Start with [the minimal executable](../examples/starter.rs). See
 [the offline results list](../examples/results.rs) for filtering and
@@ -35,7 +35,9 @@ printf '%s\n' \
 The first command returns a single text component. In the second,
 three checks become one and then the failing check shows its detail.
 A test host needs reviewed, locally pinned fixture bytes and a trusted
-test descriptor. There is no dynamic registration. Distribution uses a publisher-signed manifest and verified Mac code.
+test descriptor. There is no dynamic registration. The portable manifest
+binds the publisher to the module digest and source revision. Yori owns
+the sandboxed runner on each platform.
 A signed Yori approval applies to one release. Unlisted releases require
 explicit install consent under current signed policy. A signed block
 denies both the release and its executable bytes. Neither route grants
@@ -114,7 +116,8 @@ fields, bad versions, partial messages, unlisted actions and stale turns
 end the instance. The host independently checks each reply and refuses
 a changed draft on opening. A failed restore preserves the last snapshot.
 Use a fresh state format for incompatible versions. A storage grant
-allows encrypted local snapshots. Without one, state lives in memory.
+allows local snapshots in a file readable by the user's account.
+Without one, state lives in memory.
 Declare only required optional scopes. Never assume a grant.
 
 There is no session, machine, terminal, clipboard, path, key, process

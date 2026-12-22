@@ -1,10 +1,9 @@
 # Yori Notebook
 
-Notebook is a native Rust panel for the Apple silicon Yori app. A note
-and its board card are the same record. The app owns the window,
-encrypted offline drafts and Mac Keychain access. The plugin gets only
-the private [API 4](docs/panel-v4.md) messages. It runs on the app device
-even when a remote shell has focus.
+Notebook is a Rust panel for Yori on Apple silicon and x86-64 Linux.
+A note and its board card are the same record. The app owns the window
+and local storage. The plugin gets only [API 4](docs/panel-v4.md)
+messages. It runs on the app device even when a remote shell has focus.
 
 ![A garden sketch in Done and a reminder to hang lanterns in Ideas](release/screenshot-1.png)
 
@@ -24,12 +23,13 @@ For a direct install choose **Install from URL** or **Private panel**. In the re
 type or paste `https://github.com/yori-project/yori-notebook-plugin`
 with Yori’s paste shortcut (⌘V on Mac). A paste replaces the whole field.
 Mixed case and a single trailing slash are accepted. Check the URL, then
-choose **Review release**. Check the repository, version, team and signed
+choose **Review release**. Check the repository, version, source and signed
 release fingerprint. Unlisted releases require **Install anyway**.
-This build has no published Notebook release. A missing release stops
-review. The app also needs a provisioned independent sandbox probe.
+A missing release stops review. On Mac the app also needs a provisioned
+independent sandbox probe.
 
-- Choose **Allow private storage** to autosave locally. Otherwise edits
+- Choose **Allow saving on this device** to autosave locally. New notes
+  use an unencrypted file readable by your account. Otherwise edits
   live only in memory until removal or window close. **Hide** keeps the
   session. Each new session asks again. To restore earlier private drafts,
   choose the same publisher and repository and allow storage again.
@@ -61,7 +61,10 @@ review. The app also needs a provisioned independent sandbox probe.
 
 ## Build and verify
 
-Use the pinned Rust toolchain, just, cargo-nextest and cargo-deny.
+For the portable release follow the [release handoff](docs/registry.md).
+It produces one `panel-v4.wasm` for both systems.
+
+For native tests use the pinned Rust toolchain, just, cargo-nextest and cargo-deny.
 On Apple silicon use the native platform tools. Linux x86-64 tests also
 need the x86_64-unknown-linux-musl Rust target. Use four test threads and
 a capped scope on a shared builder.
@@ -72,7 +75,7 @@ export MACOSX_DEPLOYMENT_TARGET=13.0
 just check reproduce
 ```
 
-The v0.4.0 asset is a single executable under target named
+The native build produces a single executable under target named
 `panel-v4-aarch64-apple-darwin` or `panel-v4-x86_64-unknown-linux-musl`.
 The build strips symbols, remaps paths, prints SHA-256 and compares
 independent build directories. Local Mac linking is ad hoc for tests only.

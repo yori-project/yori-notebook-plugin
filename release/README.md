@@ -11,9 +11,9 @@ Keep notes beside your terminal, even when you switch machines. Every note is al
 
 ## Choose what to share
 
-Notebook runs on your Mac. Each permission is optional. Open Access to revoke it.
+Notebook runs on the Mac or Linux computer where you use Yori. Each permission is optional. Open Access to revoke it.
 
-- Private storage lets Yori autosave encrypted notes on this Mac. Without it, closing the window discards changes. Hide keeps your session open.
+- Saving on this device lets Yori autosave new notes in a local file. Apps running under your account can read it. Without saving, closing the window discards changes. Hide keeps your session open.
 - Project name lets you turn the current folder name into a note after confirmation.
 - Selected text lets you send the visible selection to a new note after confirmation. Notebook cannot read the rest of your terminal.
 

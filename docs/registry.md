@@ -1,11 +1,19 @@
 # Notebook registry submission
 
 Notebook uses the same API 4 manifest and typed Rust interface as other
-extensions. Keep the id, canonical repository, publisher key and Apple
-team stable across versions. Check that the new version accepts prior
+extensions. Keep the id, canonical repository and publisher key stable
+across versions. Check that the new version accepts prior
 snapshots and echoes unsaved fields. Run `just check reproduce`.
 
-## Prepare a candidate
+## Prepare a portable release
+
+Follow the catalogue's [portable release guide](https://github.com/yori-project/plugins/blob/main/docs/portable.md).
+Build the reviewed revision twice on x86-64 Linux. The publisher signs
+the source commit, version, module digest and requested scopes. Review
+the files in `release/` alongside the module. Point the catalogue's
+`sources/notebook` submodule at the signed commit.
+
+## Prepare a native candidate
 
 Use a reviewed commit on protected main. Require maintainer review of
 the workflow, toolchain, build inputs and release materials. Keep the
@@ -33,10 +41,10 @@ this repository.
 
 ## Submit the published version
 
-The public repository has no Notebook release for this build. Never use
-test assets for a public submission. Under separate publication authority
-prepare a stable vX.Y.Z release with the signed, notarised Apple silicon
-executable, publisher-signed manifest, a concise README.md asset, release
+Never use test assets for a public submission. A stable portable release
+needs `panel-v4.wasm` and `yori-panel-wasm32-wasip1.json`. A native
+Mac candidate needs its signed, notarised executable and corresponding
+publisher manifest. Include a concise README.md asset, the exact release
 body and one to three numbered screenshots starting with screenshot-1.png.
 Use invented examples without personal content. Keep each PNG under
 256 KiB, at most 2048 × 2048, static RGB8 or RGBA8 with visible pixels
